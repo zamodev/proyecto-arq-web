@@ -1,0 +1,11 @@
+package co.com.maestria.api.dto;
+
+import java.math.BigDecimal;
+
+public record ProductoResponse(
+        Long id,
+        String nombre,
+        String descripcion,
+        BigDecimal precio
+) {
+}

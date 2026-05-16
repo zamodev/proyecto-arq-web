@@ -19,5 +19,11 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+  graphql:
+    graphiql:
+      enabled: true   # IDE interactivo accesible en http://localhost:8080/graphiql
+    schema:
+      printer:
+        enabled: true # Permite ver el schema en /graphql/schema
   profiles:
     include:

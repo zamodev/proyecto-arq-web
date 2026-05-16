@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────
+#  QUERIES  →  operaciones de lectura
+# ─────────────────────────────────────────────
+type Query {
+    "Retorna la lista completa de productos"
+    productos: [Producto!]!
+
+    "Retorna un producto por su ID. Retorna null si no existe"
+    producto(id: ID!): Producto
+}
+
+# ─────────────────────────────────────────────
+#  MUTATIONS  →  operaciones de escritura
+# ─────────────────────────────────────────────
+type Mutation {
+    "Crea un nuevo producto y retorna el producto creado con su ID generado"
+    crearProducto(input: ProductoInput!): Producto!
+
+    "Actualiza un producto existente por ID y retorna el producto actualizado"
+    actualizarProducto(id: ID!, input: ProductoInput!): Producto!
+
+    "Elimina un producto por ID. Retorna true si fue eliminado correctamente"
+    eliminarProducto(id: ID!): Boolean!
+}
+
+# ─────────────────────────────────────────────
+#  TYPES  →  modelos de respuesta
+# ─────────────────────────────────────────────
+"Representa un producto del catálogo"
+type Producto {
+    id: ID!
+    nombre: String!
+    descripcion: String!
+    precio: Float!
+}
+
+# ─────────────────────────────────────────────
+#  INPUTS  →  modelos de entrada para mutations
+# ─────────────────────────────────────────────
+"Datos necesarios para crear o actualizar un producto"
+input ProductoInput {
+    nombre: String!
+    descripcion: String!
+    precio: Float!
+}
+

@@ -50,7 +50,6 @@ public class ProductoController {
                 .toList();
         return ResponseEntity.ok(productos);
     }
-
     @GetMapping("/{id}")
     public ResponseEntity<ProductoResponse> consultarProductoPorId(@PathVariable("id") Long id) {
         return ResponseEntity.ok(productoApiMapper.toResponse(productoUseCase.consultarProductoPorId(id)));

@@ -1,6 +1,4 @@
-# ─────────────────────────────────────────────
-#  QUERIES  →  operaciones de lectura
-# ─────────────────────────────────────────────
+
 type Query {
     "Retorna la lista completa de productos"
     productos: [Producto!]!
@@ -9,9 +7,6 @@ type Query {
     producto(id: ID!): Producto
 }
 
-# ─────────────────────────────────────────────
-#  MUTATIONS  →  operaciones de escritura
-# ─────────────────────────────────────────────
 type Mutation {
     "Crea un nuevo producto y retorna el producto creado con su ID generado"
     crearProducto(input: ProductoInput!): Producto!
@@ -23,9 +18,6 @@ type Mutation {
     eliminarProducto(id: ID!): Boolean!
 }
 
-# ─────────────────────────────────────────────
-#  TYPES  →  modelos de respuesta
-# ─────────────────────────────────────────────
 "Representa un producto del catálogo"
 type Producto {
     id: ID!
@@ -34,9 +26,6 @@ type Producto {
     precio: Float!
 }
 
-# ─────────────────────────────────────────────
-#  INPUTS  →  modelos de entrada para mutations
-# ─────────────────────────────────────────────
 "Datos necesarios para crear o actualizar un producto"
 input ProductoInput {
     nombre: String!
